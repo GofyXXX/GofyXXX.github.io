@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Interactive Web Page</title>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+            background-color: #f0f2f5;
+            font-family: sans-serif;
+            text-align: center;
+        }
+
+        .top-image {
+            width: 450px; /* Increased size */
+            max-width: 90%;
+            height: auto;
+            margin-bottom: 20px;
+            border-radius: 10px;
+        }
+
+        .question-text {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+            background-color: #dc3545; /* Strong Red */
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .button-container {
+            display: flex;
+            gap: 15px; /* Space between buttons */
+            justify-content: center; /* Center the buttons */
+        }
+
+        .choice-button {
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: white;
+            background-color: #ff6b6b; /* Light Red */
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: background-color 0.2s, transform 0.1s, box-shadow 0.2s;
+        }
+
+        .choice-button:hover {
+            background-color: #e05555; /* Darker Red */
+            transform: scale(1.05);
+        }
+
+        .choice-button:active {
+            transform: scale(0.98);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        #hiddenContent, #accessDenied {
+            animation: fadeIn 1s ease-out;
+            margin-top: 30px;
+        }
+
+        #hiddenContent p {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        #accessDenied p {
+            font-size: 4rem; /* Made text much larger */
+            font-weight: bold;
+            color: white;
+            background-color: #8B0000; /* Blood Red */
+            padding: 20px 30px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+
+        #hiddenContent img {
+            width: 400px;
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .joker-image {
+            width: 400px;
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="initial-view">
+        <img src="test.png" alt="Test Image" class="top-image">
+        <p class="question-text">당신은 18세 이상입니까?</p>
+        <div class="button-container">
+            <button id="yesButton" class="choice-button">네</button>
+            <button id="noButton" class="choice-button">아니오</button>
+        </div>
+    </div>
+
+    <div id="hiddenContent" class="hidden">
+        <p>당신은 제민 ASS를 마주치고 말았습니다!</p>
+        <img src="jeminass.png" alt="Jemin ASS Image">
+    </div>
+
+    <div id="accessDenied" class="hidden">
+        <img src="joker.png" alt="Joker Image" class="joker-image">
+        <p>으흐흐...</p>
+    </div>
+
+    <script>
+        const initialView = document.getElementById('initial-view');
+        const yesButton = document.getElementById('yesButton');
+        const noButton = document.getElementById('noButton');
+        const hiddenContent = document.getElementById('hiddenContent');
+        const accessDenied = document.getElementById('accessDenied');
+
+        yesButton.addEventListener('click', function() {
+            initialView.style.display = 'none';
+            hiddenContent.classList.remove('hidden');
+        });
+
+        noButton.addEventListener('click', function() {
+            initialView.style.display = 'none';
+            accessDenied.classList.remove('hidden');
+        });
+    </script>
+
+</body>
+</html>
